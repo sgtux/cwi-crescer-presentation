@@ -1,0 +1,73 @@
+---
+theme: default
+title: OWASP Top 10:2025 — Segurança para devs Java
+info: |
+  Os 10 riscos mais críticos em aplicações web, com exemplos em Java e Spring.
+author: "[Seu nome]"
+colorSchema: dark
+highlighter: shiki
+transition: fade
+mdc: true
+layout: cover
+class: text-left
+---
+
+<div class="eyebrow">SEGURANÇA PARA DEVS JAVA</div>
+
+# OWASP Top 10:2025
+
+Os 10 riscos mais críticos em aplicações web — com exemplos em Java e Spring
+
+<div class="abs-bl m-12 text-sm opacity-60 font-mono">[Seu nome] · [Data]</div>
+
+<!--
+Abertura: o objetivo é que cada pessoa saia sabendo reconhecer os 10 riscos no próprio código Java e conheça a correção mais comum para cada um.
+-->
+
+---
+src: ./pages/01-introducao.md
+---
+
+---
+src: ./pages/02-a01-broken-access-control.md
+---
+
+---
+src: ./pages/03-a02-security-misconfiguration.md
+---
+
+---
+src: ./pages/04-a03-supply-chain.md
+---
+
+---
+src: ./pages/05-a04-cryptographic-failures.md
+---
+
+---
+src: ./pages/06-a05-injection.md
+---
+
+---
+src: ./pages/07-a06-insecure-design.md
+---
+
+---
+src: ./pages/08-a07-authentication-failures.md
+---
+
+---
+src: ./pages/09-a08-integrity-failures.md
+---
+
+---
+src: ./pages/10-a09-logging-alerting.md
+---
+
+---
+src: ./pages/11-a10-exceptional-conditions.md
+---
+
+---
+src: ./pages/12-encerramento.md
+---
