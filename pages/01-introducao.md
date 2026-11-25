@@ -1,3 +1,73 @@
+<div class="eyebrow">AGENDA</div>
+
+# O que vamos ver hoje
+
+<div class="grid grid-cols-3 gap-3 mt-6 text-sm">
+  <div class="step"><span class="n">01</span><b>Pilares da segurança</b><br>O que exatamente estamos protegendo</div>
+  <div class="step"><span class="n">02</span><b>OWASP Top 10:2025</b><br>Os 10 riscos, um por um, com Java e Spring</div>
+  <div class="step"><span class="n">03</span><b>Exemplos práticos</b><br>Código vulnerável lado a lado com a correção</div>
+  <div class="step"><span class="n">04</span><b>Boas práticas no dia a dia</b><br>O que levar para o code review</div>
+  <div class="step"><span class="n">05</span><b>Shift Security Left</b><br>Segurança desde o design, não só no fim</div>
+  <div class="step"><span class="n">06</span><b>Mini CTF</b><br>Hora de colocar a mão na massa</div>
+  <div class="step"><span class="n">07</span><b>Correção do CTF</b><br>A falha, a exploração e a correção de cada desafio</div>
+  <div class="step"><span class="n">08</span><b>OWASP API Security Top 10</b><br>Os riscos específicos de APIs</div>
+  <div class="step"><span class="n">09</span><b>OWASP Top 10 para LLM</b><br>Segurança em apps que usam IA generativa</div>
+</div>
+
+---
+
+<div class="eyebrow">ANTES DO TOP 10</div>
+
+# Pilares da segurança da informação
+
+<div class="pillars mt-8">
+  <div v-click class="pgroup">
+    <div class="ph">O QUE PROTEGER</div>
+    <div class="pl"><b>Confidencialidade</b>Só quem pode, vê</div>
+    <div class="pl"><b>Integridade</b>Ninguém altera sem permissão</div>
+    <div class="pl"><b>Disponibilidade</b>Funciona quando precisa</div>
+  </div>
+  <div v-click class="pgroup">
+    <div class="ph">COMO AGIR</div>
+    <div class="pl"><b>Prevenção</b>Impedir que aconteça</div>
+    <div class="pl"><b>Detecção</b>Perceber quando acontece</div>
+    <div class="pl"><b>Resposta</b>Conter e corrigir</div>
+  </div>
+  <div v-click class="pgroup">
+    <div class="ph">COM O QUÊ</div>
+    <div class="pl"><b>Tecnologia</b>Ferramentas e código</div>
+    <div class="pl"><b>Processos</b>Revisão, pipeline, resposta a incidente</div>
+    <div class="pl"><b>Pessoas</b>Quem escreve e opera o sistema</div>
+  </div>
+</div>
+
+<!--
+Confidencialidade, Integridade e Disponibilidade (CID, ou CIA em inglês) são a base. Cada risco do Top 10 ataca pelo menos um desses três. Vale voltar a esse slide em cada categoria: "qual pilar quebrou aqui?".
+-->
+
+---
+
+<div class="eyebrow">OPEN WORLDWIDE APPLICATION SECURITY PROJECT</div>
+
+# O que é a OWASP
+
+Fundação sem fins lucrativos que trabalha para melhorar a segurança do software. Tudo é aberto, feito pela comunidade, e qualquer pessoa pode contribuir.
+
+<div class="grid grid-cols-3 gap-4 mt-8 text-sm">
+  <div class="item"><span class="code">Top 10</span> Os riscos mais comuns em apps web</div>
+  <div class="item"><span class="code">ASVS</span> Requisitos para verificar a segurança de uma aplicação</div>
+  <div class="item"><span class="code">WSTG</span> Guia de testes de segurança web</div>
+  <div class="item"><span class="code">Cheat Sheets</span> Receitas curtas de como fazer certo</div>
+  <div class="item"><span class="code">Dependency-Check</span> Procura CVEs nas suas dependências</div>
+  <div class="item"><span class="code">Juice Shop</span> Loja vulnerável para treinar ataques</div>
+</div>
+
+<div class="tip">Além dos projetos, há artigos, metodologias, eventos e capítulos locais em várias cidades.</div>
+
+<!--
+O ZAP, scanner de segurança web, nasceu como projeto OWASP e hoje é mantido fora da fundação, mas continua gratuito.
+-->
+
 ---
 layout: default
 ---
@@ -6,7 +76,7 @@ layout: default
 
 # Uma lista guiada por dados reais
 
-Um documento de conscientização para priorizar riscos — não um checklist de compliance. A edição 2025 é a primeira desde 2021.
+Um documento de conscientização para priorizar riscos — não um checklist de compliance. Atualizado a cada 3–4 anos com dados de empresas e consulta a especialistas; a edição 2025 é a primeira desde 2021. **É um baseline:** cobre os riscos mais recorrentes, não todos os possíveis.
 
 <div class="grid grid-cols-3 gap-8 mt-12">
   <div v-click class="stat"><div class="num">2,8 mi</div>aplicações na base de dados</div>

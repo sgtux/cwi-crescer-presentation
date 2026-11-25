@@ -10,10 +10,15 @@ npm run dev        # abre em http://localhost:3030
 ```
 
 - `slides.md` → configuração global, capa e a ordem dos slides (cada bloco `src:` importa um arquivo de `pages/`)
-- `pages/` → conteúdo dos slides, um arquivo por seção (dentro de cada arquivo, `---` separa um slide):
-  - `01-introducao.md` → o que é, o que mudou, visão geral e glossário
-  - `02-…` a `11-…` → uma categoria por arquivo (A01 a A10)
-  - `12-encerramento.md` → mensagem final, checklist e perguntas
+- `pages/` → conteúdo, um arquivo por seção (dentro de cada arquivo, `---` separa um slide):
+  - `01-introducao.md` → agenda, pilares, OWASP, o que mudou, visão geral e glossário
+  - `02-…` a `11-…` → Top 10:2025, uma categoria por arquivo (A01 a A10)
+  - `12-checklist-e-ctf.md` → mensagem final, checklist, perguntas e o slide do mini CTF
+  - `13-recapitulacao.md` → o que vem depois do CTF e recapitulação do Top 10
+  - `14-correcao-ctf.md` → **modelo a preencher** com os desafios do CTF (duplique um bloco por desafio)
+  - `15-api-top10.md` → OWASP API Security Top 10 (2023)
+  - `16-llm-top10.md` → OWASP Top 10 para LLM (2026)
+  - `17-encerramento.md` → checklist de APIs e IA, e agradecimento
 - `style.css` → cores e estilos próprios (carregado automaticamente)
 - Notas do apresentador ficam em `<!-- ... -->` no fim de cada slide. Aperte `P` para o modo apresentador.
 

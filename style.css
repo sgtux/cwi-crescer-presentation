@@ -102,3 +102,108 @@
 .slidev-layout.statement-amber h1 {
   color: #14181F;
 }
+
+/* agenda numerada */
+.step .n {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--owasp-accent);
+  margin-bottom: 0.2rem;
+}
+
+/* pilares da segurança */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.pgroup { display: flex; flex-direction: column; gap: 0.5rem; }
+.pgroup .ph {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--owasp-accent);
+  border-bottom: 2px solid var(--owasp-accent);
+  padding-bottom: 0.25rem;
+}
+.pl {
+  background: var(--owasp-card);
+  border-left: 3px solid var(--owasp-accent);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--owasp-text-soft);
+}
+.pl b { display: block; color: white; font-size: 0.95rem; }
+
+/* pipeline do shift left */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+}
+.pipeline .stage {
+  background: var(--owasp-card);
+  border-top: 3px solid var(--owasp-accent);
+  border-radius: 0.4rem;
+  padding: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--owasp-text-soft);
+  line-height: 1.35;
+}
+.pipeline .stage b { display: block; color: white; font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+/* desafios: token e resposta revelada */
+.token {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--owasp-accent);
+  background: var(--owasp-card);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  word-break: break-all;
+}
+.answer {
+  border-left: 3px solid var(--owasp-accent);
+  background: var(--owasp-card);
+  border-radius: 0.4rem;
+  padding: 0.6rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* tabelas compactas */
+.slidev-layout table { font-size: 0.8rem; }
+.slidev-layout th { color: var(--owasp-accent); }
+.slidev-layout td, .slidev-layout th { padding: 0.35rem 0.6rem; }
+
+/* ponte para o dia 2 (slide do CTF) */
+.next-day {
+  margin-top: 2.5rem;
+  border-top: 2px solid #14181F;
+  padding-top: 1rem;
+}
+.next-day .nd-h {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+.next-day .nd-items { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.next-day .nd-items span {
+  background: #14181F;
+  color: var(--owasp-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.4rem;
+}
+
+/* setas de posição no ranking */
+.mv { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; margin-left: 0.4rem; opacity: 0.85; }
+.mv.up { color: #6FD08C; }
+.mv.down { color: #F27D6B; }

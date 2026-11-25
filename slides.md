@@ -2,7 +2,7 @@
 theme: default
 title: OWASP Top 10:2025 — Segurança para devs Java
 info: |
-  Os 10 riscos mais críticos em aplicações web, com exemplos em Java e Spring.
+  Os riscos mais críticos em aplicações web, APIs e apps com LLM, com exemplos em Java e Spring.
 author: "[Seu nome]"
 colorSchema: dark
 highlighter: shiki
@@ -16,7 +16,7 @@ class: text-left
 
 # OWASP Top 10:2025
 
-Os 10 riscos mais críticos em aplicações web — com exemplos em Java e Spring
+Os riscos mais críticos em aplicações web, APIs e apps com LLM — com exemplos em Java e Spring
 
 <div class="abs-bl m-12 text-sm opacity-60 font-mono">[Seu nome] · [Data]</div>
 
@@ -69,5 +69,25 @@ src: ./pages/11-a10-exceptional-conditions.md
 ---
 
 ---
-src: ./pages/12-encerramento.md
+src: ./pages/12-checklist-e-ctf.md
+---
+
+---
+src: ./pages/13-recapitulacao.md
+---
+
+---
+src: ./pages/14-correcao-ctf.md
+---
+
+---
+src: ./pages/15-api-top10.md
+---
+
+---
+src: ./pages/16-llm-top10.md
+---
+
+---
+src: ./pages/17-encerramento.md
 ---

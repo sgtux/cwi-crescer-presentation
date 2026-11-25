@@ -1,3 +1,46 @@
+<div class="eyebrow">A01 · QUEBRA DE CONTROLE DE ACESSO · CONTINUA #1</div>
+
+# Autenticado não é autorizado
+
+**Controle de acesso** define quem pode fazer o quê em cada recurso. A **quebra** acontece quando alguém contorna essa regra e chega a algo que não devia.
+
+<div class="grid grid-cols-2 gap-4 mt-8">
+  <div v-click class="step"><b>Pode abrir a tela?</b><br>Por exemplo, a listagem de usuários.</div>
+  <div v-click class="step"><b>Pode ver quais registros?</b><br>Só os seus, os do time ou todos?</div>
+  <div v-click class="step"><b>Pode ver quais campos?</b><br>CPF, salário e endereço não são para todo mundo.</div>
+  <div v-click class="step"><b>Pode fazer quais ações?</b><br>Criar, editar, remover, aprovar…</div>
+</div>
+
+<!--
+Cada pergunta é uma regra que precisa existir no back-end. Esconder o botão no front-end não é controle de acesso: a API continua lá.
+-->
+
+---
+
+<div class="eyebrow">A01 · DESAFIO</div>
+
+# Qual é o erro?
+
+```java
+@DeleteMapping("/carrinhos/{carrinhoId}/itens/{itemId}")
+@PreAuthorize("hasRole('CLIENTE')")
+ResponseEntity<Void> remover(@PathVariable Long carrinhoId,
+                             @PathVariable Long itemId) {
+  carrinhoRepository.removerItem(carrinhoId, itemId);
+  return ResponseEntity.noContent().build();
+}
+```
+
+<div v-click class="answer">
+
+**IDOR** (Insecure Direct Object Reference): o código confere o **papel** (é cliente?), mas não o **dono** (o carrinho é dele?). Qualquer cliente remove itens do carrinho de qualquer outro, só trocando o `carrinhoId` na URL.
+
+</div>
+
+<!--
+Deixe o público pensar antes de revelar. A correção é a mesma do próximo slide: buscar o carrinho filtrando pelo usuário logado.
+-->
+
 ---
 layout: two-cols-header
 ---
@@ -44,4 +87,52 @@ Pedido buscar(@PathVariable Long id,
 
 <!--
 Mostre o ataque: logado como cliente A, troque /pedidos/1234 por /pedidos/1235. Estar autenticado não significa estar autorizado.
+-->
+
+---
+layout: two-cols-header
+---
+
+<div class="eyebrow">A01 · SERVER-SIDE REQUEST FORGERY (SSRF)</div>
+
+# SSRF: o servidor faz a requisição pelo atacante
+
+O atacante manda uma URL e o **seu servidor** a acessa, de dentro da rede, passando por firewall e autenticação.
+
+::left::
+
+### ❌ Vulnerável
+
+```java
+@GetMapping("/preview")
+String preview(@RequestParam String url) {
+  return rest.getForObject(url, String.class);
+}
+// url=http://localhost:8080/admin
+// url=http://169.254.169.254/latest/meta-data/
+```
+
+::right::
+
+### ✅ Seguro
+
+```java
+static final Set<String> PERMITIDOS =
+    Set.of("api.parceiro.com.br");
+
+URI uri = URI.create(url);
+if (!"https".equals(uri.getScheme())
+    || !PERMITIDOS.contains(uri.getHost()))
+  throw new ResponseStatusException(BAD_REQUEST);
+return rest.getForObject(uri, String.class);
+```
+
+<div class="tip col-span-2">
+
+**Na prática:** use lista de destinos permitidos (nunca de bloqueados), não siga redirects e bloqueie na rede o acesso do app a IPs internos e ao endereço de metadados da nuvem.
+
+</div>
+
+<!--
+169.254.169.254 é o serviço de metadados da AWS e de outras nuvens: pode devolver credenciais temporárias da máquina. Foi o caminho do vazamento da Capital One em 2019.
 -->

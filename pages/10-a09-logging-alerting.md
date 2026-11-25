@@ -1,3 +1,36 @@
+<div class="eyebrow">A09 · FALHAS DE LOG E ALERTA · CONTINUA #9</div>
+
+# Boas práticas de log
+
+<div class="grid grid-cols-2 gap-8 mt-6">
+<div class="text-sm">
+
+- **Centralize** em uma ferramenta de agregação: Graylog, Grafana Loki, Kibana…
+- **Registre o que é crítico:** falhas seguidas de login, troca de senha que falhou, acesso negado, entrada inválida.
+- **Seja específico.** "Falha inesperada", "Dados inválidos" e "Acesso negado" não ajudam ninguém.
+- **Dashboards** em cima dos logs.
+- **Alertas automáticos** quando um evento crítico se repete.
+
+</div>
+<div>
+
+### Todo log de segurança responde
+
+<div class="flex flex-col gap-2 mt-3 text-sm">
+  <div class="item"><span class="code">Quem?</span> usuário, IP</div>
+  <div class="item"><span class="code">Fez o quê?</span> ação</div>
+  <div class="item"><span class="code">Onde?</span> recurso, endpoint</div>
+  <div class="item"><span class="code">Quando?</span> data e hora</div>
+  <div class="item"><span class="code">Deu certo?</span> sucesso ou falha</div>
+</div>
+
+</div>
+</div>
+
+<!--
+Fluxo típico de ataque que passa despercebido: o atacante entra na rede, chega aos dados sensíveis e continua lá por meses, porque ninguém monitora nem recebe alerta. O problema não foi só a invasão, foi ninguém perceber.
+-->
+
 ---
 layout: two-cols-header
 ---
