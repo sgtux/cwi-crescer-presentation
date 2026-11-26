@@ -12,11 +12,11 @@ layout: cover
 class: text-left
 ---
 
-<div class="module-badge">Módulo Segurança <span class="sep">·</span> Crescer</div>
+<div class="module-badge">Crescer <span class="sep">·</span> CWI</div>
 
-# OWASP Top 10:2025
+# Módulo Segurança
 
-Os riscos mais críticos em Aplicações Web, APIs e apps com LLM — com exemplos em Java e Spring
+Escrevendo código que resiste a ataques
 
 <div class="abs-bl m-12 text-sm opacity-60 font-mono">Gabriel Rosa · {{ new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) }}</div>
 
@@ -83,13 +83,17 @@ src: ./pages/14-correcao-ctf.md
 ---
 
 ---
-src: ./pages/15-api-top10.md
+src: ./pages/15-aprofundamento.md
 ---
 
 ---
-src: ./pages/16-llm-top10.md
+src: ./pages/16-api-top10.md
 ---
 
 ---
-src: ./pages/17-encerramento.md
+src: ./pages/17-llm-top10.md
+---
+
+---
+src: ./pages/18-encerramento.md
 ---

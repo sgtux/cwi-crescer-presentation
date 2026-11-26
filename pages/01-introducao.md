@@ -5,11 +5,11 @@
 <div class="grid grid-cols-3 gap-3 mt-6 text-sm">
   <div class="step"><span class="n">01</span><b>Pilares da segurança</b><br>O que exatamente estamos protegendo</div>
   <div class="step"><span class="n">02</span><b>OWASP Top 10:2025</b><br>Os 10 riscos, um por um, com Java e Spring</div>
-  <div class="step"><span class="n">03</span><b>Exemplos práticos</b><br>Código vulnerável lado a lado com a correção</div>
-  <div class="step"><span class="n">04</span><b>Boas práticas no dia a dia</b><br>O que levar para o code review</div>
-  <div class="step"><span class="n">05</span><b>Shift Security Left</b><br>Segurança desde o design, não só no fim</div>
-  <div class="step"><span class="n">06</span><b>Mini CTF</b><br>Hora de colocar a mão na massa</div>
-  <div class="step"><span class="n">07</span><b>Correção do CTF</b><br>A falha, a exploração e a correção de cada desafio</div>
+  <div class="step"><span class="n">03</span><b>Boas práticas no dia a dia</b><br>O que levar para o code review</div>
+  <div class="step"><span class="n">04</span><b>Shift Security Left</b><br>Segurança desde o design, não só no fim</div>
+  <div class="step"><span class="n">05</span><b>Mini CTF</b><br>Hora de colocar a mão na massa</div>
+  <div class="step"><span class="n">06</span><b>Correção do CTF</b><br>A falha, a exploração e a correção de cada desafio</div>
+  <div class="step"><span class="n">07</span><b>Aprofundando</b><br>Cabeçalhos HTTP, criptografia e sessões</div>
   <div class="step"><span class="n">08</span><b>OWASP API Security Top 10</b><br>Os riscos específicos de APIs</div>
   <div class="step"><span class="n">09</span><b>OWASP Top 10 para LLM</b><br>Segurança em apps que usam IA generativa</div>
 </div>
@@ -78,7 +78,7 @@ layout: default
 
 # Uma lista guiada por dados reais
 
-Um documento de conscientização para priorizar riscos — não um checklist de compliance. Atualizado a cada 3–4 anos com dados de empresas e consulta a especialistas; a edição 2025 é a primeira desde 2021. **É um baseline:** cobre os riscos mais recorrentes, não todos os possíveis.
+Um documento de conscientização para priorizar riscos — não um checklist de compliance. Atualizado a cada 3–4 anos com dados de empresas e consulta a especialistas; a edição 2025 sucede a de 2021. **É um baseline:** cobre os riscos mais recorrentes, não todos os possíveis.
 
 <div class="grid grid-cols-3 gap-8 mt-12">
   <div v-click class="stat"><div class="num">2,8 mi</div>aplicações na base de dados</div>
@@ -86,46 +86,15 @@ Um documento de conscientização para priorizar riscos — não um checklist de
   <div v-click class="stat"><div class="num">248</div>CWEs agrupadas nas 10 categorias</div>
 </div>
 
-<!--
-O Top 10 é sobre riscos, não uma lista exaustiva de vulnerabilidades. Cada categoria agrupa várias CWEs.
--->
-
----
-
-<div class="eyebrow">2021 → 2025</div>
-
-# O que mudou na lista
-
-<div class="groups">
-  <div v-click class="grp hot">
-    <div class="gh">NOVAS</div>
-    <div class="mc"><div class="k">A03 · ex-A06</div>Software Supply Chain Failures</div>
-    <div class="mc"><div class="k">A10 · nova</div>Mishandling of Exceptional Conditions</div>
-  </div>
-  <div v-click class="grp">
-    <div class="gh">SUBIU OU FUNDIU</div>
-    <div class="mc"><div class="k">A02 · era #5</div>Security Misconfiguration</div>
-    <div class="mc"><div class="k">SSRF · era #10</div>Agora faz parte da A01</div>
-  </div>
-  <div v-click class="grp">
-    <div class="gh">DESCERAM</div>
-    <div class="mc"><div class="k">A04 · era #2</div>Cryptographic Failures</div>
-    <div class="mc"><div class="k">A05 · era #3</div>Injection</div>
-    <div class="mc"><div class="k">A06 · era #4</div>Insecure Design</div>
-  </div>
-  <div v-click class="grp">
-    <div class="gh">MESMA POSIÇÃO</div>
-    <div class="mc"><div class="k">A01 · + SSRF</div>Broken Access Control</div>
-    <div class="mc"><div class="k">A07 · renomeada</div>Authentication Failures</div>
-    <div class="mc"><div class="k">A08</div>Software or Data Integrity Failures</div>
-    <div class="mc"><div class="k">A09 · renomeada</div>Security Logging &amp; Alerting Failures</div>
-  </div>
+<div v-click class="mt-10 text-sm opacity-70">
+Dados doados por <b>Veracode</b>, <b>Contrast Security</b>, <b>Semgrep</b>, <b>Sonar</b>, <b>Bugcrowd</b>, <b>Wallarm</b>, <b>Accenture</b> e outras empresas de segurança.
 </div>
 
 <!--
-Leia da esquerda para a direita: duas novas; configuração subiu de #5 para #2 e SSRF foi absorvido pela A01; criptografia, injeção e design inseguro desceram duas posições; as demais ficaram no lugar, duas com nome novo.
--->
+O Top 10 é sobre riscos, não uma lista exaustiva de vulnerabilidades. Cada categoria agrupa várias CWEs.
 
+Por que não sai todo ano: edições em 2003, 2004, 2007, 2010, 2013, 2017, 2021 e 2025. Coletar e analisar os dados leva tempo, o projeto é de voluntários, e a lista precisa ser estável para servir de referência em treinamentos e auditorias. Os riscos em si mudam devagar.
+-->
 
 ---
 

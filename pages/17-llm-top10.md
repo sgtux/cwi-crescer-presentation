@@ -3,7 +3,7 @@ layout: statement
 class: statement-amber
 ---
 
-<div class="eyebrow">PARTE 3</div>
+<div class="eyebrow">PARTE 4</div>
 
 # OWASP Top 10 para LLM
 

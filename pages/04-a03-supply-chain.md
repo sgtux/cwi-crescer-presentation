@@ -146,4 +146,79 @@ mvn dependency:tree
 
 <!--
 Log4Shell (2021) é o exemplo perfeito para Java. A categoria amplia a antiga “componentes vulneráveis”: inclui pacotes maliciosos, build e pipeline de CI comprometidos.
+
+-->
+
+---
+
+<div class="eyebrow">A03 · SBOM · SOFTWARE BILL OF MATERIALS</div>
+
+# A lista de ingredientes do software
+
+Um inventário de tudo que entra na aplicação: cada biblioteca, direta ou transitiva, com versão e licença.
+
+<div class="grid grid-cols-3 gap-4 mt-4 text-sm">
+<div>
+
+**1. Gerar no build**
+
+```bash
+mvn org.cyclonedx:\
+cyclonedx-maven-plugin:\
+makeAggregateBom
+
+# gera target/bom.json
+```
+
+</div>
+<div v-click>
+
+**2. O arquivo**
+
+```json
+{
+  "bomFormat": "CycloneDX",
+  "components": [{
+    "type": "library",
+    "name": "log4j-core",
+    "version": "2.14.1",
+    "purl": "pkg:maven/…
+      /log4j-core@2.14.1"
+  }]
+}
+```
+
+<div class="cap mt-2">Um bloco por biblioteca, com versão, licença e hash.</div>
+
+</div>
+<div v-click>
+
+**3. Cruzar com CVEs**
+
+```bash
+trivy sbom target/bom.json
+```
+
+```text
+log4j-core  CVE-2021-44228
+CRITICAL    2.14.1 → 2.15.0
+```
+
+<div class="cap mt-2">Ou suba o <b>bom.json</b> no OWASP Dependency-Track: ele avisa sozinho quando sair uma CVE nova para algo que você usa.</div>
+
+</div>
+</div>
+
+<div v-click class="tip">
+
+**Por que importa:** no Log4Shell, quem tinha SBOM respondeu "onde usamos log4j?" com uma busca. Quem não tinha, foi caçar sistema por sistema.
+
+</div>
+
+<!--
+SBOM = Software Bill of Materials. Analogia: rótulo de ingredientes de um alimento, ou a lista de peças de um carro que permite fazer recall.
+
+Formatos: CycloneDX (da própria OWASP) e SPDX (Linux Foundation, norma ISO). Não é coisa só de Java: npm sbom no Node, cyclonedx-py no Python, Syft e Trivy para imagens Docker. Governos já exigem de fornecedores (EUA, Ordem Executiva 14028; UE, Cyber Resilience Act).
+
+TODO: rodar o exemplo num projeto Spring Boot de verdade para validar os comandos e a saída antes da apresentação.
 -->

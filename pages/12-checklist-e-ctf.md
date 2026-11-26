@@ -49,6 +49,7 @@ Encontre e explore as falhas que vimos hoje. Cada flag capturada é uma vulnerab
   <div class="nd-h">DEPOIS DO CTF</div>
   <div class="nd-items">
     <span>Correção do CTF</span>
+    <span>Cabeçalhos, criptografia e sessões</span>
     <span>OWASP API Security Top 10</span>
     <span>OWASP Top 10 para LLM</span>
   </div>

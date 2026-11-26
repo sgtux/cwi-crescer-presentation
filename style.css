@@ -262,3 +262,8 @@
   margin-bottom: 1rem;
 }
 .module-badge .sep { opacity: 0.5; }
+
+/* Mais espaço entre as colunas Vulnerável / Seguro */
+.slidev-layout.two-cols-header {
+  column-gap: 3rem;
+}

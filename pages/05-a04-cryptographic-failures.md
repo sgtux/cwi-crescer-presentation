@@ -35,72 +35,6 @@ echo "RXN0YSDDqSB1bWEgbWVuc2Fn..."   | base64 -d  # e o "segredo" volta
 
 ---
 
-<div class="eyebrow">A04 · CHAVES</div>
-
-# Simétrica, assimétrica… ou as duas
-
-<div class="grid grid-cols-2 gap-8 mt-6">
-<div class="step">
-
-**Simétrica:** uma chave só, para cifrar e decifrar. Ex.: **AES**.
-
-- Algoritmo simples e rápido
-- Problema: como entregar a chave sem alguém interceptar?
-
-</div>
-<div class="step">
-
-**Assimétrica:** par de chaves, pública e privada. Ex.: **RSA**.
-
-- A chave pública pode ir para qualquer pessoa
-- Mais lenta e pesada de processar
-
-</div>
-</div>
-
-<div v-click class="mt-6">
-
-**O HTTPS usa as duas:** o servidor mostra o certificado com a chave pública → navegador e servidor combinam uma chave de sessão com criptografia assimétrica → o resto da conversa vai cifrado com AES. Quem estiver no meio (*man in the middle*) só vê bytes embaralhados.
-
-</div>
-
-<!--
-O material original mostra o fluxo clássico em que o navegador gera a chave aleatória e cifra com a chave pública do servidor (RSA, TLS 1.2). O TLS 1.3 usa troca Diffie-Hellman, mas a ideia é a mesma: assimétrica para combinar, simétrica para conversar.
--->
-
-
----
-
-<div class="eyebrow">A04 · CHAVES EM DIAGRAMAS</div>
-
-# Uma chave ou um par de chaves
-
-<div class="grid grid-cols-2 gap-8 mt-6 items-start">
-<div>
-  <img src="/img/a04-simetrica.webp" alt="Origem e destino usam a mesma chave privada" class="fig h-52" />
-  <div class="cap"><b>Simétrica:</b> a mesma chave cifra e decifra.</div>
-</div>
-<div>
-  <img src="/img/a04-assimetrica.webp" alt="Alice cifra com a chave pública de Bob, Bob decifra com a privada" class="fig h-52" />
-  <div class="cap"><b>Assimétrica:</b> Alice cifra com a chave <b>pública</b> do Bob; só a chave <b>privada</b> dele abre.</div>
-</div>
-</div>
-
----
-
-<div class="eyebrow">A04 · EXEMPLO REAL</div>
-
-# Proton Mail: nem a empresa consegue ler
-
-<img src="/img/a04-proton-mail.webp" alt="Explicação da criptografia de acesso zero do Proton Mail" class="fig h-36 mt-6" />
-
-<div class="grid grid-cols-2 gap-8 mt-6 text-sm">
-<div class="step">Os e-mails ficam guardados cifrados com a <b>chave pública</b> do dono da caixa. Só a <b>chave privada</b> dele abre.</div>
-<div class="step">Resultado: mesmo com uma ordem judicial ou um vazamento do servidor, o conteúdo continua ilegível.</div>
-</div>
-
----
-
 <div class="eyebrow">A04 · HASH DE SENHA</div>
 
 # Como hashes de senha são quebrados
@@ -130,23 +64,6 @@ O material original mostra o fluxo clássico em que o navegador gera a chave ale
 Mostre ao vivo: cole e10adc3949ba59abbe56e057f20f883e num buscador ou site de rainbow table e veja "123456" aparecer na hora.
 -->
 
-
----
-
-<div class="eyebrow">A04 · HASH NA PRÁTICA</div>
-
-# Tamanho fixo e colisão
-
-<div class="grid grid-cols-2 gap-8 mt-6 items-start">
-<div>
-  <img src="/img/a04-hash-tamanhos.webp" alt="Saídas de MD5, SHA1 e SHA256 para 123 e 123asd" class="fig h-48" />
-  <div class="cap">Mude uma letra e o hash muda inteiro, mas o <b>tamanho</b> é sempre o mesmo: 32 caracteres no MD5, 40 no SHA-1, 64 no SHA-256.</div>
-</div>
-<div>
-  <img src="/img/a04-colisao.webp" alt="Duas entradas diferentes somando 1372" class="fig h-48" />
-  <div class="cap"><b>Colisão</b> num "hash" de brinquedo que soma os blocos: entradas diferentes, mesma saída.</div>
-</div>
-</div>
 
 ---
 

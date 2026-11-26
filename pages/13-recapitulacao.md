@@ -2,10 +2,11 @@
 
 # O que vem agora
 
-<div class="grid grid-cols-3 gap-4 mt-10">
+<div class="grid grid-cols-2 gap-4 mt-8">
   <div class="step"><span class="n">01</span><b>Correção do CTF</b><br>Cada desafio: a falha, a exploração e a correção em Java</div>
-  <div class="step"><span class="n">02</span><b>OWASP API Security Top 10</b><br>Edição 2023: os riscos específicos de APIs</div>
-  <div class="step"><span class="n">03</span><b>OWASP Top 10 para LLM</b><br>Edição 2026: segurança em apps que usam IA generativa</div>
+  <div class="step"><span class="n">02</span><b>Aprofundando</b><br>Cabeçalhos HTTP, criptografia e sessões (JWT, OAuth2, cookies)</div>
+  <div class="step"><span class="n">03</span><b>OWASP API Security Top 10</b><br>Edição 2023: os riscos específicos de APIs</div>
+  <div class="step"><span class="n">04</span><b>OWASP Top 10 para LLM</b><br>Edição 2026: segurança em apps que usam IA generativa</div>
 </div>
 
 ---

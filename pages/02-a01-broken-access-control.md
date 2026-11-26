@@ -115,19 +115,23 @@ layout: two-cols-header
 
 # SSRF: o servidor faz a requisição pelo atacante
 
-O atacante manda uma URL e o **seu servidor** a acessa, de dentro da rede, passando por firewall e autenticação.
+Exemplo: o usuário informa a URL da **foto de perfil** e o **seu servidor** baixa a imagem, de dentro da rede, passando por firewall e autenticação.
 
 ::left::
 
 ### ❌ Vulnerável
 
 ```java
-@GetMapping("/preview")
-String preview(@RequestParam String url) {
-  return rest.getForObject(url, String.class);
+@PostMapping("/perfil/foto")
+void trocarFoto(@RequestParam String url,
+                Principal user) {
+  byte[] img =
+      rest.getForObject(url, byte[].class);
+  fotos.salvar(user.getName(), img);
 }
 // url=http://localhost:8080/admin
 // url=http://169.254.169.254/latest/meta-data/
+// a resposta vira a "foto" do atacante
 ```
 
 ::right::
@@ -136,23 +140,28 @@ String preview(@RequestParam String url) {
 
 ```java
 static final Set<String> PERMITIDOS =
-    Set.of("api.parceiro.com.br");
+    Set.of("i.imgur.com", "secure.gravatar.com");
 
 URI uri = URI.create(url);
 if (!"https".equals(uri.getScheme())
     || !PERMITIDOS.contains(uri.getHost()))
   throw new ResponseStatusException(BAD_REQUEST);
-return rest.getForObject(uri, String.class);
+byte[] img = rest.getForObject(uri, byte[].class);
+validarImagem(img); // é PNG/JPEG? tamanho ok?
 ```
 
 <div class="tip col-span-2">
 
-**Na prática:** use lista de destinos permitidos (nunca de bloqueados), não siga redirects e bloqueie na rede o acesso do app a IPs internos e ao endereço de metadados da nuvem.
+**Na prática:** prefira **upload** da foto a receber URL. Se precisar de URL: lista de permitidos, sem seguir redirects, e bloqueie na rede IPs internos e o endereço de metadados da nuvem.
 
 </div>
 
 <!--
+Cenário comum: "use uma foto da internet como avatar". O servidor baixa o que estiver na URL e salva como foto. Se o atacante manda http://localhost:8080/admin ou o endereço de metadados, o servidor busca isso de dentro da rede, e o atacante vê o conteúdo ao abrir a própria foto de perfil (ou pela mensagem de erro).
+
 169.254.169.254 é o serviço de metadados da AWS e de outras nuvens: pode devolver credenciais temporárias da máquina. Foi o caminho do vazamento da Capital One em 2019.
+
+TODO (lab): montar este exemplo no lab/CTF. Endpoint de trocar a foto de perfil por URL, e o desafio é usar essa URL para ler um arquivo do servidor (ex.: url=file:///etc/passwd) ou um endpoint interno, e ver o conteúdo ao abrir a própria foto. Obs.: para file:// funcionar, o lab precisa baixar com new URL(url).openStream(); o RestTemplate só aceita http/https.
 -->
 
 ---
