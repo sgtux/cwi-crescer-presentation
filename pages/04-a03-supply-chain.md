@@ -2,9 +2,20 @@
 
 # O código que você não escreveu
 
-Componentes são pedaços prontos de código usados para montar o software: bibliotecas, frameworks, pacotes. Spring Boot, React, Angular, Django…
+Componentes são pedaços prontos de código usados para montar o software: bibliotecas, frameworks, pacotes.
 
-<div class="grid grid-cols-2 gap-8 mt-8">
+<div class="logos mt-3">
+  <img src="/img/logo-spring-boot.webp" alt="Spring Boot" />
+  <img src="/img/logo-react.webp" alt="React" />
+  <img src="/img/logo-angular.webp" alt="Angular" />
+  <img src="/img/logo-vue.webp" alt="Vue" />
+  <img src="/img/logo-jquery.webp" alt="jQuery" />
+  <img src="/img/logo-dotnet.webp" alt=".NET" />
+  <img src="/img/logo-laravel.webp" alt="Laravel" />
+  <img src="/img/logo-django.webp" alt="Django" />
+</div>
+
+<div class="grid grid-cols-2 gap-8 mt-4">
 <div v-click>
 
 ### Problemas em componentes
@@ -34,6 +45,22 @@ Componentes são pedaços prontos de código usados para montar o software: bibl
 Os objetivos de um componente comprometido costumam ser: roubar credenciais, minerar criptomoeda ou derrubar o sistema (negação de serviço).
 -->
 
+
+---
+
+<div class="eyebrow">A03 · NAS NOTÍCIAS</div>
+
+# Quando o componente vira a ameaça
+
+<div class="grid grid-cols-3 gap-4 mt-6">
+  <div><img src="/img/a03-log4j.webp" alt="Logo do Log4j" class="fig h-28" /><div class="cap"><b>Log4Shell (2021):</b> execução remota de código numa das libs Java mais usadas.</div></div>
+  <div><img src="/img/a03-colors-faker.webp" alt="Notícia sobre sabotagem do colors.js e faker.js" class="fig h-28" /><div class="cap"><b>colors.js e faker.js (2022):</b> o próprio autor sabotou as libs.</div></div>
+  <div><img src="/img/a03-protestware.webp" alt="Notícia sobre protestware" class="fig h-28" /><div class="cap"><b>Protestware:</b> desenvolvedores sabotando o próprio código, como no node-ipc.</div></div>
+  <div><img src="/img/a03-ua-parser.webp" alt="Notícia sobre o ua-parser-js sequestrado" class="fig h-28" /><div class="cap"><b>ua-parser-js (2021):</b> conta do autor invadida; versão com minerador.</div></div>
+  <div><img src="/img/a03-github-npm-accounts.webp" alt="Notícia sobre credenciais de 100 mil contas do npm" class="fig h-28" /><div class="cap"><b>npm (2022):</b> dados de login de 100 mil contas roubados.</div></div>
+  <div><img src="/img/a03-npm.webp" alt="Logo do npm" class="fig h-28" /><div class="cap">Repositórios públicos são o alvo: um pacote comprometido chega a milhares de projetos.</div></div>
+</div>
+
 ---
 
 <div class="eyebrow">A03 · COMO VERIFICAR</div>
@@ -61,6 +88,19 @@ Os objetivos de um componente comprometido costumam ser: roubar credenciais, min
 - **Dependabot** ou **Renovate**: abrem PR de atualização sozinhos
 
 </div>
+</div>
+
+
+---
+
+<div class="eyebrow">A03 · ONDE OLHAR</div>
+
+# Na prática
+
+<div class="grid grid-cols-3 gap-4 mt-6 items-start">
+  <div><img src="/img/a03-github-advisories.webp" alt="Aba Security Advisories de um repositório no GitHub" class="fig h-52" /><div class="cap"><b>GitHub:</b> aba <i>Security → Advisories</i> do repositório.</div></div>
+  <div><img src="/img/a03-cve-details.webp" alt="Lista de vulnerabilidades do Log4j no CVE Details" class="fig h-52" /><div class="cap"><b>CVE Details:</b> histórico de vulnerabilidades e nota CVSS de cada uma.</div></div>
+  <div><img src="/img/a03-npm-audit.webp" alt="Saída do npm audit com vulnerabilidades encontradas" class="fig h-52" /><div class="cap"><b>npm audit:</b> 122 vulnerabilidades, 14 críticas, num projeto comum.</div></div>
 </div>
 
 ---

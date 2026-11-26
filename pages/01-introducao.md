@@ -51,6 +51,8 @@ Confidencialidade, Integridade e Disponibilidade (CID, ou CIA em inglês) são a
 
 # O que é a OWASP
 
+<img src="/img/owasp-logo.webp" alt="Logo da OWASP" class="abs-tr mt-8 mr-12 w-20" />
+
 Fundação sem fins lucrativos que trabalha para melhorar a segurança do software. Tudo é aberto, feito pela comunidade, e qualquer pessoa pode contribuir.
 
 <div class="grid grid-cols-3 gap-4 mt-8 text-sm">
@@ -122,6 +124,22 @@ O Top 10 é sobre riscos, não uma lista exaustiva de vulnerabilidades. Cada cat
 
 <!--
 Leia da esquerda para a direita: duas novas; configuração subiu de #5 para #2 e SSRF foi absorvido pela A01; criptografia, injeção e design inseguro desceram duas posições; as demais ficaram no lugar, duas com nome novo.
+-->
+
+
+---
+
+<div class="eyebrow">EVOLUÇÃO DA LISTA</div>
+
+# 2017 → 2021 → 2025
+
+<div class="flex flex-col gap-3 mt-4">
+  <div><img src="/img/top10-2017-2021.webp" alt="Mapa das categorias de 2017 para 2021" class="fig h-40" /><div class="cap">Versões anteriores: 2017 → 2021</div></div>
+  <div><img src="/img/top10-2021-2025.webp" alt="Mapa das categorias de 2021 para 2025" class="fig h-40" /><div class="cap">Versão atual: 2021 → 2025</div></div>
+</div>
+
+<!--
+A cada edição, categorias se fundem, mudam de nome e trocam de posição. Exemplo: XSS era uma categoria própria em 2017 e foi absorvido por Injection em 2021.
 -->
 
 ---

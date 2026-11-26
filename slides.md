@@ -1,9 +1,9 @@
 ---
 theme: default
-title: OWASP Top 10:2025 — Segurança para devs Java
+title: Módulo Segurança · Crescer — OWASP Top 10
 info: |
   Os riscos mais críticos em aplicações web, APIs e apps com LLM, com exemplos em Java e Spring.
-author: "[Seu nome]"
+author: Gabriel Rosa
 colorSchema: dark
 highlighter: shiki
 transition: fade
@@ -12,13 +12,15 @@ layout: cover
 class: text-left
 ---
 
-<div class="eyebrow">SEGURANÇA PARA DEVS JAVA</div>
+<div class="module-badge">Módulo Segurança <span class="sep">·</span> Crescer</div>
 
 # OWASP Top 10:2025
 
-Os riscos mais críticos em aplicações web, APIs e apps com LLM — com exemplos em Java e Spring
+Os riscos mais críticos em Aplicações Web, APIs e apps com LLM — com exemplos em Java e Spring
 
-<div class="abs-bl m-12 text-sm opacity-60 font-mono">[Seu nome] · [Data]</div>
+<div class="abs-bl m-12 text-sm opacity-60 font-mono">Gabriel Rosa · {{ new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) }}</div>
+
+<img src="/cwi-logo.png" alt="CWI" class="abs-br m-12 w-28" />
 
 <!--
 Abertura: o objetivo é que cada pessoa saia sabendo reconhecer os 10 riscos no próprio código Java e conheça a correção mais comum para cada um.

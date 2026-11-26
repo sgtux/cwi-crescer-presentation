@@ -1,5 +1,25 @@
 <div class="eyebrow">A04 · FALHAS CRIPTOGRÁFICAS · DESCEU DE #2 PARA #4</div>
 
+# A ideia é antiga: Cifra de César
+
+Criptografia estuda como se comunicar com segurança na presença de terceiros. Uma das cifras mais antigas troca cada letra pela que está N posições à frente.
+
+<div class="grid grid-cols-3 gap-6 mt-6 items-center">
+  <img src="/img/a04-julio-cesar.webp" alt="Busto de Júlio César" class="fig h-44" />
+  <img src="/img/a04-cifra-cesar.webp" alt="Disco da Cifra de César" class="fig h-44" />
+  <div class="flex flex-col gap-2 text-sm">
+    <div class="item"><span class="code">Mensagem</span> CIFRA</div>
+    <div class="item"><span class="code">Chave</span> 2</div>
+    <div class="item"><span class="code">Cifrado</span> EKHTC</div>
+  </div>
+</div>
+
+<div class="tip">Quem tem a chave desfaz o processo. A matemática mudou muito desde então; a ideia de uma chave secreta, não.</div>
+
+---
+
+<div class="eyebrow">A04 · FALHAS CRIPTOGRÁFICAS · DESCEU DE #2 PARA #4</div>
+
 # Codificar, cifrar e resumir não são a mesma coisa
 
 <div class="grid grid-cols-3 gap-4 mt-8">
@@ -12,10 +32,6 @@
 echo "Esta é uma mensagem SECRETA!!!" | base64     # RXN0YSDDqSB1bWEgbWVuc2Fn...
 echo "RXN0YSDDqSB1bWEgbWVuc2Fn..."   | base64 -d  # e o "segredo" volta
 ```
-
-<!--
-Criptografia é antiga: a Cifra de César trocava cada letra pela que está N posições à frente (CIFRA com chave 2 vira EKHTC). A ideia de "chave secreta" é a mesma até hoje; o que mudou foi a matemática.
--->
 
 ---
 
@@ -52,6 +68,37 @@ Criptografia é antiga: a Cifra de César trocava cada letra pela que está N po
 O material original mostra o fluxo clássico em que o navegador gera a chave aleatória e cifra com a chave pública do servidor (RSA, TLS 1.2). O TLS 1.3 usa troca Diffie-Hellman, mas a ideia é a mesma: assimétrica para combinar, simétrica para conversar.
 -->
 
+
+---
+
+<div class="eyebrow">A04 · CHAVES EM DIAGRAMAS</div>
+
+# Uma chave ou um par de chaves
+
+<div class="grid grid-cols-2 gap-8 mt-6 items-start">
+<div>
+  <img src="/img/a04-simetrica.webp" alt="Origem e destino usam a mesma chave privada" class="fig h-52" />
+  <div class="cap"><b>Simétrica:</b> a mesma chave cifra e decifra.</div>
+</div>
+<div>
+  <img src="/img/a04-assimetrica.webp" alt="Alice cifra com a chave pública de Bob, Bob decifra com a privada" class="fig h-52" />
+  <div class="cap"><b>Assimétrica:</b> Alice cifra com a chave <b>pública</b> do Bob; só a chave <b>privada</b> dele abre.</div>
+</div>
+</div>
+
+---
+
+<div class="eyebrow">A04 · EXEMPLO REAL</div>
+
+# Proton Mail: nem a empresa consegue ler
+
+<img src="/img/a04-proton-mail.webp" alt="Explicação da criptografia de acesso zero do Proton Mail" class="fig h-36 mt-6" />
+
+<div class="grid grid-cols-2 gap-8 mt-6 text-sm">
+<div class="step">Os e-mails ficam guardados cifrados com a <b>chave pública</b> do dono da caixa. Só a <b>chave privada</b> dele abre.</div>
+<div class="step">Resultado: mesmo com uma ordem judicial ou um vazamento do servidor, o conteúdo continua ilegível.</div>
+</div>
+
 ---
 
 <div class="eyebrow">A04 · HASH DE SENHA</div>
@@ -82,6 +129,43 @@ O material original mostra o fluxo clássico em que o navegador gera a chave ale
 <!--
 Mostre ao vivo: cole e10adc3949ba59abbe56e057f20f883e num buscador ou site de rainbow table e veja "123456" aparecer na hora.
 -->
+
+
+---
+
+<div class="eyebrow">A04 · HASH NA PRÁTICA</div>
+
+# Tamanho fixo e colisão
+
+<div class="grid grid-cols-2 gap-8 mt-6 items-start">
+<div>
+  <img src="/img/a04-hash-tamanhos.webp" alt="Saídas de MD5, SHA1 e SHA256 para 123 e 123asd" class="fig h-48" />
+  <div class="cap">Mude uma letra e o hash muda inteiro, mas o <b>tamanho</b> é sempre o mesmo: 32 caracteres no MD5, 40 no SHA-1, 64 no SHA-256.</div>
+</div>
+<div>
+  <img src="/img/a04-colisao.webp" alt="Duas entradas diferentes somando 1372" class="fig h-48" />
+  <div class="cap"><b>Colisão</b> num "hash" de brinquedo que soma os blocos: entradas diferentes, mesma saída.</div>
+</div>
+</div>
+
+---
+
+<div class="eyebrow">A04 · QUEBRA NA PRÁTICA</div>
+
+# Força bruta e tabelas prontas
+
+<div class="grid grid-cols-2 gap-8 mt-6 items-start">
+<div>
+  <img src="/img/a04-hashcat.webp" alt="Benchmark do hashcat com SHA1 numa RTX 2080 Ti" class="fig h-44" />
+  <div class="cap"><b>hashcat</b> numa GeForce RTX 2080 Ti: cerca de <b>14,7 bilhões</b> de SHA-1 por segundo.</div>
+</div>
+<div>
+  <img src="/img/a04-rainbow-online.webp" alt="Tabela de especificação de rainbow tables disponíveis" class="fig h-44" />
+  <div class="cap"><b>Rainbow tables</b> prontas para MD5, SHA-1 e NTLM estão disponíveis para download.</div>
+</div>
+</div>
+
+<div class="tip">Por isso hash rápido não serve para senha: o algoritmo certo é lento de propósito e usa salt.</div>
 
 ---
 

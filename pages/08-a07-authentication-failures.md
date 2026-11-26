@@ -13,6 +13,19 @@
   <div v-click class="item"><span class="code">Vazamentos</span> Bases vazadas circulam na deep web; e-mail e senha são o que o atacante mais procura.</div>
 </div>
 
+
+---
+
+<div class="eyebrow">A07 · ATAQUES EM DIAGRAMAS</div>
+
+# Como as senhas são atacadas
+
+<div class="grid grid-cols-3 gap-4 mt-8 items-start">
+  <div><img src="/img/a07-forca-bruta.webp" alt="Ferramenta dispara diversos logins até um funcionar" class="fig h-32" /><div class="cap"><b>Força bruta:</b> a ferramenta dispara milhares de logins até um funcionar.</div></div>
+  <div><img src="/img/a07-credential-stuffing.webp" alt="Credenciais comprometidas testadas em vários sites" class="fig h-32" /><div class="cap"><b>Credential stuffing:</b> a mesma lista vazada testada em vários sites.</div></div>
+  <div><img src="/img/a07-vazamento.webp" alt="Dados vazados circulando na deep web" class="fig h-32" /><div class="cap"><b>Vazamentos:</b> bases inteiras circulando na deep web.</div></div>
+</div>
+
 ---
 
 <div class="eyebrow">A07 · BOAS PRÁTICAS</div>
@@ -76,6 +89,110 @@ Cada requisição é independente (*stateless*). A sessão é o mecanismo que li
 
 **Gerenciamento de sessão:** dá para encerrar a sessão de verdade? Existe estratégia para invalidar token? Token nunca vai na URL, porque acaba no histórico do navegador e nos logs. Para login social ou SSO, use **OAuth2/OpenID Connect** (`spring-boot-starter-oauth2-client`) em vez de inventar.
 
+</div>
+
+
+---
+
+<div class="eyebrow">A07 · MECANISMOS DE SESSÃO</div>
+
+# Basic Auth e token opaco
+
+<div class="grid grid-cols-2 gap-8 mt-6 items-start">
+<div>
+  <img src="/img/a07-basic-auth.webp" alt="Fluxo do Basic Auth: 401, depois header Authorization Basic" class="fig h-56" />
+  <div class="cap"><b>Basic Auth:</b> <code>YWxpY2U6cGFzc3dvcmQ=</code> é só <code>alice:password</code> em base64, enviado em toda requisição. Sem HTTPS, qualquer um lê.</div>
+</div>
+<div>
+  <img src="/img/a07-token-opaco.webp" alt="Requisição de refresh token com um UUID" class="fig h-40" />
+  <div class="cap"><b>Token opaco:</b> um valor aleatório sem significado. O servidor consulta a quem ele pertence e pode revogá-lo a qualquer momento.</div>
+</div>
+</div>
+
+---
+
+<div class="eyebrow">A07 · JSON WEB TOKEN</div>
+
+# JWT por dentro
+
+<img src="/img/a07-jwt.webp" alt="JWT dividido em header, payload e signature" class="fig h-32 mt-4" />
+
+<div class="grid grid-cols-2 gap-6 mt-4 items-start">
+<div class="text-sm">
+
+**header.payload.signature**, cada parte em base64url.
+
+- Header e payload são **públicos**: qualquer um decodifica.
+- A assinatura é um **HMAC** (*Hash-based Message Authentication Code*) do header e do payload com uma chave secreta.
+- Mudou um byte do payload? A assinatura não bate mais.
+
+</div>
+<div>
+
+```java
+var b64 = Base64.getUrlEncoder().withoutPadding();
+String header  = b64.encodeToString(
+    "{\"alg\":\"HS256\",\"typ\":\"JWT\"}".getBytes(UTF_8));
+String payload = b64.encodeToString(
+    "{\"sub\":\"123\",\"name\":\"Ana\"}".getBytes(UTF_8));
+
+Mac mac = Mac.getInstance("HmacSHA256");
+mac.init(new SecretKeySpec(segredo, "HmacSHA256"));
+String assinatura = b64.encodeToString(mac.doFinal(
+    (header + "." + payload).getBytes(UTF_8)));
+```
+
+</div>
+</div>
+
+---
+
+<div class="eyebrow">A07 · OAUTH2</div>
+
+# OAuth2: login sem entregar a senha
+
+<img src="/img/a07-oauth2.webp" alt="Fluxo OAuth2 entre cliente, resource owner, authorization server e resource server" class="fig h-60 mt-4" />
+
+<div class="tip">
+
+O usuário autoriza no provedor (Google, Microsoft, GitHub…), a aplicação recebe um **access token** e usa esse token para acessar o recurso. A senha nunca passa pela sua aplicação. No Spring: `spring-boot-starter-oauth2-client` para login e `oauth2-resource-server` para proteger a API.
+
+</div>
+
+---
+
+<div class="eyebrow">A07 · COOKIES</div>
+
+# Cookies
+
+<div class="grid grid-cols-2 gap-8 mt-6">
+<div>
+
+Guardados pelo navegador e **enviados em todas as requisições** para o mesmo site.
+
+```http
+HTTP/1.0 200 OK
+Set-Cookie: SESSION=8f2a…; HttpOnly; Secure; SameSite=Lax
+```
+
+```http
+GET /pagina HTTP/1.1
+Cookie: SESSION=8f2a…
+```
+
+</div>
+<div class="flex flex-col gap-3 text-sm">
+  <div class="item"><span class="code">HttpOnly</span> JavaScript não lê o cookie. Um XSS não rouba a sessão.</div>
+  <div class="item"><span class="code">Secure</span> Só trafega por HTTPS.</div>
+  <div class="item"><span class="code">SameSite</span> Não vai em requisições de outros sites. Ajuda contra CSRF.</div>
+
+```properties
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.secure=true
+server.servlet.session.cookie.same-site=lax
+```
+
+</div>
 </div>
 
 ---

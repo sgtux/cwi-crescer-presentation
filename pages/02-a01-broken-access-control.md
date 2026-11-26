@@ -15,6 +15,24 @@
 Cada pergunta é uma regra que precisa existir no back-end. Esconder o botão no front-end não é controle de acesso: a API continua lá.
 -->
 
+
+---
+
+<div class="eyebrow">A01 · NA PRÁTICA</div>
+
+# Como a quebra aparece
+
+<div class="grid grid-cols-2 gap-8 mt-8 items-start">
+<div>
+  <img src="/img/a01-forced-browsing.webp" alt="Atacante acessa login.html e admin.html, ambos 200 OK" class="fig h-56" />
+  <div class="cap"><b>Navegação forçada:</b> o atacante digita a URL da área de admin e o servidor responde 200 OK.</div>
+</div>
+<div>
+  <img src="/img/a01-idor.webp" alt="Atacante troca Id=1234 por Id=1235 e recebe a conta de outra pessoa" class="fig h-56" />
+  <div class="cap"><b>IDOR:</b> troca <code>Id=1234</code> por <code>Id=1235</code> e recebe a conta de outra pessoa.</div>
+</div>
+</div>
+
 ---
 
 <div class="eyebrow">A01 · DESAFIO</div>
@@ -136,3 +154,17 @@ return rest.getForObject(uri, String.class);
 <!--
 169.254.169.254 é o serviço de metadados da AWS e de outras nuvens: pode devolver credenciais temporárias da máquina. Foi o caminho do vazamento da Capital One em 2019.
 -->
+
+---
+
+<div class="eyebrow">A01 · SSRF NA PRÁTICA</div>
+
+# O caminho do ataque
+
+<img src="/img/a01-ssrf-exploracao.webp" alt="Usuário envia URL no campo foto; a aplicação busca recursos internos atrás do firewall" class="fig h-64 mt-6" />
+
+<div class="tip">
+
+**Exemplo:** o perfil aceita a URL de uma foto (`"foto": "https://www.google.com/imagem.png"`). O atacante troca por `http://localhost:8080/index.html` e o servidor busca, de dentro da rede, algo que o firewall nunca deixaria passar de fora.
+
+</div>

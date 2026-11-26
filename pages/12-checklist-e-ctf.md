@@ -32,7 +32,7 @@ layout: center
 
 Referência completa: [owasp.org/Top10/2025](https://owasp.org/Top10/2025/)
 
-<div class="text-sm opacity-60 font-mono mt-8">[Seu nome] · [e-mail ou LinkedIn]</div>
+<div class="text-sm opacity-60 font-mono mt-8">Gabriel Rosa · [e-mail ou LinkedIn]</div>
 
 ---
 layout: statement

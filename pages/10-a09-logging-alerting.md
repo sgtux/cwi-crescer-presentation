@@ -31,6 +31,24 @@
 Fluxo típico de ataque que passa despercebido: o atacante entra na rede, chega aos dados sensíveis e continua lá por meses, porque ninguém monitora nem recebe alerta. O problema não foi só a invasão, foi ninguém perceber.
 -->
 
+
+---
+
+<div class="eyebrow">A09 · EM DIAGRAMAS</div>
+
+# Sem monitoramento, o ataque continua
+
+<div class="grid grid-cols-2 gap-8 mt-6 items-start">
+<div>
+  <img src="/img/a09-ataque.webp" alt="Atacante entra na rede, obtém dados sensíveis e continua sem ser detectado" class="fig h-44" />
+  <div class="cap">O atacante entra, chega aos dados e continua lá, porque ninguém percebeu.</div>
+</div>
+<div>
+  <img src="/img/a09-grafana.webp" alt="Dashboard no Grafana com métricas e logs" class="fig h-44" />
+  <div class="cap">Dashboard no Grafana: logs viram gráficos e alertas que alguém de fato olha.</div>
+</div>
+</div>
+
 ---
 layout: two-cols-header
 ---

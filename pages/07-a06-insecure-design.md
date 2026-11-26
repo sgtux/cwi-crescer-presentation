@@ -59,6 +59,24 @@ O código pode estar impecável: query parametrizada, hash da resposta, rate lim
 
 </div>
 
+
+---
+
+<div class="eyebrow">A06 · SHIFT LEFT E DEVSECOPS</div>
+
+# Segurança dentro do pipeline
+
+<div class="grid grid-cols-2 gap-8 mt-6 items-start">
+<div>
+  <img src="/img/a06-cicd.webp" alt="Pipeline CI/CD com verificações de segurança em cada etapa" class="fig h-64" />
+  <div class="cap">Cada etapa do CI/CD ganha uma checagem: pre-commit, SAST, SCA, DAST, monitoramento.</div>
+</div>
+<div>
+  <img src="/img/a06-devsecops.webp" alt="Ciclo DevSecOps com plan, build, test, deploy, operate e monitor" class="fig h-64" />
+  <div class="cap">DevSecOps: segurança no ciclo inteiro, do planejamento ao monitoramento.</div>
+</div>
+</div>
+
 ---
 
 <div class="eyebrow">A06 · MODELAGEM DE AMEAÇAS</div>

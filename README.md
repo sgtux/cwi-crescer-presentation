@@ -19,6 +19,7 @@ npm run dev        # abre em http://localhost:3030
   - `15-api-top10.md` → OWASP API Security Top 10 (2023)
   - `16-llm-top10.md` → OWASP Top 10 para LLM (2026)
   - `17-encerramento.md` → checklist de APIs e IA, e agradecimento
+- `public/img/` → imagens extraídas do PDF do workshop (WebP), usadas como `<img src="/img/…">`
 - `style.css` → cores e estilos próprios (carregado automaticamente)
 - Notas do apresentador ficam em `<!-- ... -->` no fim de cada slide. Aperte `P` para o modo apresentador.
 

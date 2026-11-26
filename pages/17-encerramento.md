@@ -19,4 +19,4 @@ layout: end
 
 Referências: [owasp.org/Top10/2025](https://owasp.org/Top10/2025/) · [api-security.owasp.org](https://api-security.owasp.org/) · [genai.owasp.org](https://genai.owasp.org/)
 
-<div class="text-sm opacity-60 font-mono mt-8">[Seu nome] · [e-mail ou LinkedIn]</div>
+<div class="text-sm opacity-60 font-mono mt-8">Gabriel Rosa · [e-mail ou LinkedIn]</div>
