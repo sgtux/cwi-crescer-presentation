@@ -37,7 +37,7 @@
     <div class="ph">COM O QUÊ</div>
     <div class="pl"><b>Tecnologia</b>Ferramentas e código</div>
     <div class="pl"><b>Processos</b>Revisão, pipeline, resposta a incidente</div>
-    <div class="pl"><b>Pessoas</b>Quem escreve e opera o sistema</div>
+    <div class="pl"><b>Pessoas</b>Conscientização e treinamento do time</div>
   </div>
 </div>
 

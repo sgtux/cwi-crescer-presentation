@@ -237,9 +237,9 @@
 /* logo da CWI em todos os slides (slide-bottom.vue) */
 .cwi-mark {
   position: absolute;
-  right: 1.25rem;
-  bottom: 0.9rem;
-  height: 1.1rem;
+  right: 1.5rem;
+  bottom: 1rem;
+  height: 1.7rem;
   width: auto;
   opacity: 0.75;
   pointer-events: none;
