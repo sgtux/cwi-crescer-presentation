@@ -43,7 +43,7 @@ O front-end deixa de ser barreira: quem tem o token chama qualquer endpoint, com
 <div class="grid grid-cols-3 gap-4 mt-8 text-sm">
   <div v-click class="step"><b>Está em todo lugar</b><br><code>/contas/{id}</code>, <code>/pedidos/{id}/nota</code>, <code>?usuarioId=</code>, IDs dentro do JSON do corpo…</div>
   <div v-click class="step"><b>UUID não resolve</b><br>Dificulta adivinhar, mas IDs vazam em URLs, logs e respostas de outros endpoints. Não substitui a checagem.</div>
-  <div v-click class="step"><b>A correção</b><br>Filtrar pelo usuário logado na consulta (<code>findByIdAndDono</code>) em todo endpoint que recebe um ID.</div>
+  <div v-click class="step"><b>A correção</b><br>Filtrar pelo usuário logado na consulta (<code>findByIdAndUser</code>) em todo endpoint que recebe um ID.</div>
 </div>
 
 ---

@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A04</div>
+
+# Falhas Criptográficas
+
+<div class="ri-en">Cryptographic Failures</div>
+
+<div class="ri-move ri-down">↓ Desceu de #2 para #4</div>
+
+---
+
 <div class="eyebrow">A04 · FALHAS CRIPTOGRÁFICAS · DESCEU DE #2 PARA #4</div>
 
 # A ideia é antiga: Cifra de César

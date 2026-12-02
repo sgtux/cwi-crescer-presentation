@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A08</div>
+
+# Falhas de Integridade
+
+<div class="ri-en">Software or Data Integrity Failures</div>
+
+<div class="ri-move ri-same">= Continua em #8</div>
+
+---
+
 <div class="eyebrow">A08 · FALHAS DE INTEGRIDADE · CONTINUA #8</div>
 
 # Confiar sem verificar

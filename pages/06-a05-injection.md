@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A05</div>
+
+# Injeção
+
+<div class="ri-en">Injection</div>
+
+<div class="ri-move ri-down">↓ Desceu de #3 para #5</div>
+
+---
+
 <div class="eyebrow">A05 · INJEÇÃO · DESCEU DE #3 PARA #5</div>
 
 # Como uma injeção acontece

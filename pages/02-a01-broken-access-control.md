@@ -1,14 +1,33 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A01</div>
+
+# Quebra de Controle de Acesso
+
+<div class="ri-en">Broken Access Control</div>
+
+<div class="ri-move ri-same">= Continua em #1</div>
+
+---
+
 <div class="eyebrow">A01 · QUEBRA DE CONTROLE DE ACESSO · CONTINUA #1</div>
 
 # Autenticado não é autorizado
 
 **Controle de acesso** define quem pode fazer o quê em cada recurso. A **quebra** acontece quando alguém contorna essa regra e chega a algo que não devia.
 
-<div class="grid grid-cols-2 gap-4 mt-8">
+<div class="grid grid-cols-[3fr_2fr] gap-6 mt-3 items-center">
+<img src="/img/a01-listagem-usuarios.webp" alt="Tela de listagem de usuários com nome, e-mail, status, nível e ações" class="fig h-82" />
+<div class="flex flex-col gap-2 text-sm compact-steps">
   <div v-click class="step"><b>Pode abrir a tela?</b><br>Por exemplo, a listagem de usuários.</div>
   <div v-click class="step"><b>Pode ver quais registros?</b><br>Só os seus, os do time ou todos?</div>
   <div v-click class="step"><b>Pode ver quais campos?</b><br>CPF, salário e endereço não são para todo mundo.</div>
-  <div v-click class="step"><b>Pode fazer quais ações?</b><br>Criar, editar, remover, aprovar…</div>
+  <div v-click class="step"><b>Pode adicionar, remover ou editar?</b><br>Cada operação precisa da sua própria checagem.</div>
+  <div v-click class="step"><b>Pode fazer quais ações?</b><br>Aprovar, exportar, mudar o nível de acesso…</div>
+</div>
 </div>
 
 <!--
@@ -92,14 +111,14 @@ Pedido buscar(@PathVariable Long id) {
 Pedido buscar(@PathVariable Long id,
               Principal user) {
   return repo
-      .findByIdAndDono(id, user.getName())
+      .findByIdAndUser(id, user.getId())
       .orElseThrow(NotFoundException::new);
 }
 ```
 
 <div class="tip col-span-2">
 
-**Na prática:** use Spring Security (`@PreAuthorize`) e sempre filtre pelo usuário logado. Em 2025, SSRF entrou aqui: não deixe `RestTemplate` ou `WebClient` chamar URLs vindas do usuário.
+**Na prática:** use Spring Security (`@PreAuthorize`) e sempre filtre pelo usuário logado.
 
 </div>
 
@@ -115,7 +134,7 @@ layout: two-cols-header
 
 # SSRF: o servidor faz a requisição pelo atacante
 
-Exemplo: o usuário informa a URL da **foto de perfil** e o **seu servidor** baixa a imagem, de dentro da rede, passando por firewall e autenticação.
+Desde 2025 faz parte do A01. Acontece quando `RestTemplate` ou `WebClient` chamam uma URL vinda do usuário. Ex.: a URL da **foto de perfil**, que o **seu servidor** baixa de dentro da rede, passando por firewall e autenticação.
 
 ::left::
 

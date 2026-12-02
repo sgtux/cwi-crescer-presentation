@@ -33,28 +33,3 @@ layout: center
 Referência completa: [owasp.org/Top10/2025](https://owasp.org/Top10/2025/)
 
 <div class="text-sm opacity-60 font-mono mt-8">Gabriel Rosa · [e-mail ou LinkedIn]</div>
-
----
-layout: statement
-class: statement-amber
----
-
-<div class="eyebrow">MÃO NA MASSA</div>
-
-# Mini CTF
-
-Encontre e explore as falhas que vimos hoje. Cada flag capturada é uma vulnerabilidade a menos em produção.
-
-<div class="next-day">
-  <div class="nd-h">DEPOIS DO CTF</div>
-  <div class="nd-items">
-    <span>Correção do CTF</span>
-    <span>Cabeçalhos, criptografia e sessões</span>
-    <span>OWASP API Security Top 10</span>
-    <span>OWASP Top 10 para LLM</span>
-  </div>
-</div>
-
-<!--
-Fica na tela durante o CTF. Passe aqui o link do ambiente, as regras e o tempo disponível.
--->

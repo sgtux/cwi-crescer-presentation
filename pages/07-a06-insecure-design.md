@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A06</div>
+
+# Design Inseguro
+
+<div class="ri-en">Insecure Design</div>
+
+<div class="ri-move ri-down">↓ Desceu de #4 para #6</div>
+
+---
+
 <div class="eyebrow">A06 · DESIGN INSEGURO · DESCEU DE #4 PARA #6</div>
 
 # Security by Design
@@ -48,7 +63,7 @@ O código pode estar impecável: query parametrizada, hash da resposta, rate lim
   <div class="stage"><b>Plan</b><span>Modelagem de ameaças, requisitos de segurança</span></div>
   <div class="stage"><b>Code</b><span>Pre-commit, scan de segredos, code review</span></div>
   <div class="stage"><b>Build</b><span>SAST e SCA (Dependency-Check)</span></div>
-  <div class="stage"><b>Test</b><span>DAST (ZAP), testes de abuso</span></div>
+  <div class="stage"><b>Test</b><span>DAST (ZAP), testes de stress</span></div>
   <div class="stage"><b>Deploy</b><span>Scan de imagem e de configuração</span></div>
   <div class="stage"><b>Operate · Monitor</b><span>Logs, alertas, resposta a incidente</span></div>
 </div>

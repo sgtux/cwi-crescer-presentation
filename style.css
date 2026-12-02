@@ -36,11 +36,28 @@
   border-radius: 0.5rem;
   padding: 0.6rem 0.9rem;
 }
+.compact-steps .step {
+  padding: 0.35rem 0.8rem;
+  line-height: 1.35;
+}
 .item .code {
   font-family: 'JetBrains Mono', monospace;
   color: var(--owasp-accent);
   font-weight: 600;
   margin-right: 0.6rem;
+}
+.item .name {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #FFFFFF;
+}
+.item .sol {
+  display: block;
+  margin-top: 0.15rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--owasp-accent);
+  font-size: 0.9em;
+  color: var(--owasp-text-soft);
 }
 .item .tag {
   font-family: 'JetBrains Mono', monospace;
@@ -102,6 +119,44 @@
 .slidev-layout.statement-amber h1 {
   color: #14181F;
 }
+
+/* abertura de cada risco do Top 10 */
+.slidev-layout.risk-intro {
+  background: var(--owasp-bg);
+  text-align: center;
+}
+.risk-intro .ri-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--owasp-accent);
+}
+.slidev-layout.risk-intro h1 {
+  font-size: 2.6rem;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+.risk-intro .ri-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: var(--owasp-text-soft);
+}
+.risk-intro .ri-move {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid currentColor;
+}
+.risk-intro .ri-up   { color: #F2694B; }
+.risk-intro .ri-down { color: #4FC38A; }
+.risk-intro .ri-same { color: var(--owasp-text-soft); }
+.risk-intro .ri-new  { color: #14181F; background: var(--owasp-accent); border-color: var(--owasp-accent); }
 
 /* agenda numerada */
 .step .n {

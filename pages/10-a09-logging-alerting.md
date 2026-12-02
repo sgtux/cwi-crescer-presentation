@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A09</div>
+
+# Falhas de Log e Alerta
+
+<div class="ri-en">Security Logging and Alerting Failures</div>
+
+<div class="ri-move ri-same">= Continua em #9</div>
+
+---
+
 <div class="eyebrow">A09 · FALHAS DE LOG E ALERTA · CONTINUA #9</div>
 
 # Boas práticas de log

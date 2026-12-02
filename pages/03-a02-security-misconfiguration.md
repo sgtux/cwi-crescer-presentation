@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A02</div>
+
+# Configuração Insegura
+
+<div class="ri-en">Security Misconfiguration</div>
+
+<div class="ri-move ri-up">↑ Subiu de #5 para #2</div>
+
+---
+
 <div class="eyebrow">A02 · CONFIGURAÇÃO INSEGURA · SUBIU DE #5 PARA #2</div>
 
 # Onde a configuração costuma falhar
@@ -123,6 +138,67 @@ spring.datasource.password=${DB_PASSWORD}
 <!--
 Foi a maior subida da edição 2025. Mostre o que /actuator/env ou /actuator/heapdump podem vazar quando expostos.
 -->
+
+---
+layout: two-cols-header
+---
+
+<div class="eyebrow">A02 · XML EXTERNAL ENTITIES (XXE)</div>
+
+# Antes do ataque: XML com variáveis
+
+**Entidades** são as variáveis do XML: declaradas no `DOCTYPE`, usadas com `&nome;`.
+
+::left::
+
+### XML padrão
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<produtos>
+  <produto>
+    <nome>Televisão</nome>
+    <valor>850.50</valor>
+    <tipo>Eletrônicos</tipo>
+  </produto>
+  <produto>
+    <nome>Celular</nome>
+    <valor>752</valor>
+    <tipo>Eletrônicos</tipo>
+  </produto>
+</produtos>
+```
+
+::right::
+
+### XML com variáveis
+
+```xml {2-4,9,14}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE produtos [
+  <!ENTITY tipo "Eletrônicos">
+]>
+<produtos>
+  <produto>
+    <nome>Televisão</nome>
+    <valor>850.50</valor>
+    <tipo>&tipo;</tipo>
+  </produto>
+  <produto>
+    <nome>Celular</nome>
+    <valor>752</valor>
+    <tipo>&tipo;</tipo>
+  </produto>
+</produtos>
+```
+
+<!--
+O parser troca cada &tipo; por "Eletrônicos". Agora imagine se, em vez de um texto fixo, a entidade apontasse para um arquivo do servidor: é isso que o próximo slide mostra.
+-->
+
+<style>
+.slidev-code { font-size: 0.72rem !important; line-height: 1.35 !important; }
+</style>
 
 ---
 layout: two-cols-header

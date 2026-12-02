@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A03</div>
+
+# Falhas na Cadeia de Suprimentos
+
+<div class="ri-en">Software Supply Chain Failures</div>
+
+<div class="ri-move ri-new">★ Nova na lista</div>
+
+---
+
 <div class="eyebrow">A03 · FALHAS NA CADEIA DE SUPRIMENTOS · NOVA</div>
 
 # O código que você não escreveu

@@ -1,4 +1,17 @@
 ---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A10</div>
+
+# Tratamento Inadequado de Erros
+
+<div class="ri-en">Mishandling of Exceptional Conditions</div>
+
+<div class="ri-move ri-new">★ Nova na lista</div>
+
+---
 layout: two-cols-header
 ---
 

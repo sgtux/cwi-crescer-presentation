@@ -129,6 +129,27 @@ O material original mostra o fluxo clássico em que o navegador gera a chave ale
 
 ---
 
+<div class="eyebrow">A04 · AS DUAS JUNTAS</div>
+
+# HTTPS
+
+<img src="/img/a04-https.webp" alt="Browser e servidor conversando com um man in the middle no caminho" class="fig h-28 mt-4" />
+
+<div class="text-sm mt-6">
+
+1. Browser solicita a chave pública ao servidor.
+2. Servidor entrega a chave pública para o browser.
+3. Browser gera uma chave aleatória e a criptografa com a chave pública do servidor.
+4. A chave gerada e criptografada é enviada para o servidor.
+5. Servidor descriptografa utilizando a chave privada.
+6. A comunicação passa a usar apenas a chave aleatória gerada (simétrica).
+
+</div>
+
+<div class="tip">O <i>man in the middle</i> vê tudo passar, mas sem a chave privada do servidor não consegue abrir a chave aleatória, e sem ela não lê nada.</div>
+
+---
+
 <div class="eyebrow">A04 · EXEMPLO REAL</div>
 
 # Proton Mail: nem a empresa consegue ler

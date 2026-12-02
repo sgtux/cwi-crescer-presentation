@@ -1,3 +1,18 @@
+---
+layout: statement
+class: risk-intro
+---
+
+<div class="ri-code">A07</div>
+
+# Falhas de Autenticação
+
+<div class="ri-en">Authentication Failures</div>
+
+<div class="ri-move ri-same">= Continua em #7</div>
+
+---
+
 <div class="eyebrow">A07 · FALHAS DE AUTENTICAÇÃO · CONTINUA #7</div>
 
 # Quem é você, e como você prova?

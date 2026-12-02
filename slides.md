@@ -1,5 +1,6 @@
 ---
 theme: default
+favicon: /favicon.png
 title: Módulo Segurança · Crescer — OWASP Top 10
 info: |
   Os riscos mais críticos em aplicações web, APIs e apps com LLM, com exemplos em Java e Spring.
