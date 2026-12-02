@@ -106,19 +106,20 @@ Pedido buscar(@PathVariable Long id) {
 
 ### ✅ Seguro
 
-```java {3,5}
+```java {2,4,6}
 @GetMapping("/pedidos/{id}")
+@PreAuthorize("hasRole('CLIENTE')")
 Pedido buscar(@PathVariable Long id,
-              Principal user) {
+    @AuthenticationPrincipal Usuario user) {
   return repo
-      .findByIdAndUser(id, user.getId())
+      .findByIdAndUserId(id, user.getId())
       .orElseThrow(NotFoundException::new);
 }
 ```
 
 <div class="tip col-span-2">
 
-**Na prática:** use Spring Security (`@PreAuthorize`) e sempre filtre pelo usuário logado.
+**Na prática:** `@PreAuthorize` confere o **papel** (é cliente?), mas só o filtro pelo usuário logado confere o **dono** (o pedido é dele?). Use os dois.
 
 </div>
 

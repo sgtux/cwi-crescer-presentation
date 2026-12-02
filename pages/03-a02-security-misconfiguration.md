@@ -33,16 +33,53 @@ Lista de credenciais padrão usada no material: github.com/ihebski/DefaultCreds-
 
 <div class="eyebrow">A02 · NA PRÁTICA</div>
 
-# Pastas e buckets abertos
+# Listagem de diretórios
 
-<div class="grid grid-cols-2 gap-6 mt-6 items-start">
+<div class="grid grid-cols-2 gap-8 mt-4 items-start">
 <div class="flex flex-col gap-3">
   <img src="/img/a02-google-index-of.webp" alt="Busca no Google por index of" class="fig h-28" />
   <img src="/img/a02-index-of.webp" alt="Página Index of listando pastas de um site" class="fig h-28" />
-  <div class="cap">Buscar <code>"index of"</code> no Google já encontra sites com listagem de diretórios ligada.</div>
+  <div class="cap">Busca por <code>"index of"</code> no Google encontra sites com listagem de diretórios ligada.</div>
 </div>
 <div>
-  <img src="/img/a02-s3.webp" alt="Atacante encontra bucket S3 mal configurado e baixa os arquivos" class="fig h-52" />
+
+**Padrão do Apache 2**
+
+```apache {2}
+<Directory /var/www/>
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+```
+
+**Recomendação**
+
+```apache {2}
+<Directory /var/www/>
+    Options -Indexes -FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+```
+
+</div>
+</div>
+
+---
+
+<div class="eyebrow">A02 · NA PRÁTICA</div>
+
+# Storage de armazenamento
+
+<div class="grid grid-cols-[2fr_3fr] gap-8 mt-6 items-center">
+<div class="flex flex-col gap-3">
+  <div class="step"><b>Simple Storage Service (S3)</b><br>Amazon</div>
+  <div class="step"><b>Firebase Storage</b><br>Google</div>
+  <div class="tip">Um bucket aberto para leitura (ou escrita) fica acessível para qualquer pessoa na internet.</div>
+</div>
+<div>
+  <img src="/img/a02-s3.webp" alt="Atacante encontra bucket S3 mal configurado e baixa os arquivos" class="fig h-60" />
   <div class="cap">Bucket S3 aberto: o atacante encontra o nome, lista e baixa os arquivos com a própria CLI da AWS.</div>
 </div>
 </div>
